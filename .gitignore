@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+.agents/
+.DESING.md/
 
 # dependencies
 node_modules/
