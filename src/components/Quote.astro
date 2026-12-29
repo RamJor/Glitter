@@ -1,0 +1,21 @@
+---
+import { quoteSection, siteConfig } from '../data/landing';
+import { containerClass, sectionPadding } from '../lib/styles';
+import QuickQuote from './QuickQuote';
+import SectionHeader from './ui/SectionHeader.astro';
+
+const { id, headingId, eyebrow, heading } = quoteSection;
+---
+
+<section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-200">
+  <div class:list={[containerClass, sectionPadding]}>
+    <SectionHeader
+      eyebrow={eyebrow}
+      headingId={headingId}
+      heading={heading}
+      class="mb-10"
+    />
+
+    <QuickQuote client:idle quote={quoteSection} whatsappUrl={siteConfig.whatsappUrl} />
+  </div>
+</section>

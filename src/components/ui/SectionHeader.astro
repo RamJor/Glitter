@@ -1,0 +1,20 @@
+---
+interface Props {
+  eyebrow: string;
+  headingId: string;
+  heading: string;
+  class?: string;
+}
+
+const { eyebrow, headingId, heading, class: className } = Astro.props;
+---
+
+<header class:list={['flex max-w-2xl flex-col items-start gap-3', className]}>
+  <span class="font-sans text-label-sm uppercase text-oro-700">{eyebrow}</span>
+  <h2
+    id={headingId}
+    class="font-display text-headline-lg-mobile text-balance text-ciruela-900 lg:text-headline-lg"
+  >
+    {heading}
+  </h2>
+</header>

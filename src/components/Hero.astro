@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { heroSection } from '../data/landing';
+import { containerClass } from '../lib/styles';
+import Button from './ui/Button.astro';
+import Chip from './ui/Chip.astro';
+
+const {
+  id,
+  headingId,
+  eyebrow,
+  heading,
+  description,
+  chips,
+  primaryCta,
+  secondaryCta,
+  image,
+} = heroSection;
+---
+
+<section id={id} aria-labelledby={headingId} class="bg-rosa-50">
+  <div class:list={[containerClass, 'py-12 lg:py-section']}>
+    <div class="grid grid-cols-1 items-center gap-gutter-lg lg:grid-cols-12">
+      <div class="flex flex-col items-start gap-6 lg:col-span-7 lg:pr-8">
+        <span class="font-sans text-label-sm uppercase text-oro-700">{eyebrow}</span>
+
+        <h1
+          id={headingId}
+          class="font-display text-display-lg-mobile text-balance text-ciruela-900 lg:text-display-lg"
+        >
+          {heading}
+        </h1>
+
+        <p class="max-w-xl text-pretty font-sans text-body-lg text-tinta-700">{description}</p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <Button href={primaryCta.href} variant="primary" size="lg">{primaryCta.label}</Button>
+          <Button
+            href={secondaryCta.href}
+            variant="secondary"
+            size="lg"
+            icon="chat"
+          >
+            {secondaryCta.label}
+          </Button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2" aria-label="Event categories">
+          {chips.map((chip) => <Chip tone="info">{chip}</Chip>)}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <figure class="overflow-hidden rounded-xl border border-borde-suave bg-rosa-100">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            class="block aspect-[3/4] w-full object-cover"
+            widths={[480, 720, 960]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            loading="eager"
+          />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

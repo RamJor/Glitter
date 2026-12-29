@@ -1,0 +1,45 @@
+---
+import type { IconName } from '../../lib/icons';
+import { buttonClasses, type ButtonSize, type ButtonVariant } from '../../lib/styles';
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  icon?: IconName;
+  fullWidth?: boolean;
+  class?: string;
+  dataPackage?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'sm',
+  href,
+  type = 'button',
+  icon,
+  fullWidth = false,
+  class: className,
+  dataPackage,
+} = Astro.props;
+
+const classes = [buttonClasses({ variant, size, fullWidth }), className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{
+  href ? (
+    <a href={href} class={classes} data-package={dataPackage}>
+      {icon && <Icon name={icon} class="size-[1em] shrink-0" />}
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} data-package={dataPackage}>
+      {icon && <Icon name={icon} class="size-[1em] shrink-0" />}
+      <slot />
+    </button>
+  )
+}

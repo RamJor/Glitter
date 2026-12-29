@@ -1,0 +1,50 @@
+---
+import { faqsSection } from '../data/landing';
+import { containerClass, sectionPadding } from '../lib/styles';
+import Button from './ui/Button.astro';
+import Chip from './ui/Chip.astro';
+import Icon from './ui/Icon.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+
+const { id, headingId, eyebrow, heading, items, helperText, helperCta } = faqsSection;
+---
+
+<section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-50">
+  <div class:list={[containerClass, sectionPadding]}>
+    <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
+      <div class="flex flex-col gap-8 lg:col-span-8 lg:col-start-3">
+        <SectionHeader eyebrow={eyebrow} headingId={headingId} heading={heading} />
+
+        <div class="flex flex-col gap-3">
+          {
+            items.map((item) => (
+              <details
+                open={item.defaultOpen}
+                class="group overflow-hidden rounded-lg border border-borde-fuerte bg-blanco open:bg-rosa-100"
+              >
+                <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 rounded-lg px-5 py-4 text-ciruela-900 transition-colors duration-state-change ease-state-change hover:text-ciruela-700 active:text-ciruela-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ciruela-900 focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+                  <span class="font-display text-headline-sm">{item.question}</span>
+                  <Icon
+                    name="expandMore"
+                    class="size-6 shrink-0 transition-transform duration-state-change ease-state-change group-open:rotate-180"
+                  />
+                </summary>
+                <div class="flex flex-col items-start gap-3 border-t border-borde-suave px-5 py-4">
+                  {item.badge && <Chip tone="eco">{item.badge}</Chip>}
+                  <p class="text-pretty font-sans text-body-md text-tinta-900">{item.answer}</p>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <p class="font-sans text-body-md text-tinta-700">{helperText}</p>
+          <Button href={helperCta.href} variant="secondary" size="sm" icon="chat">
+            {helperCta.label}
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+import { packagesSection } from '../data/landing';
+import { containerClass, sectionPadding } from '../lib/styles';
+import Button from './ui/Button.astro';
+import Chip from './ui/Chip.astro';
+import Icon from './ui/Icon.astro';
+import SectionHeader from './ui/SectionHeader.astro';
+
+const { id, headingId, eyebrow, heading, items } = packagesSection;
+---
+
+<section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-50">
+  <div class:list={[containerClass, sectionPadding]}>
+    <SectionHeader
+      eyebrow={eyebrow}
+      headingId={headingId}
+      heading={heading}
+      class="mb-10"
+    />
+
+    <div class="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-3">
+      {
+        items.map((pkg) => (
+          <article
+            class:list={[
+              'flex h-full flex-col justify-between gap-8 rounded-lg border border-borde-suave p-8',
+              pkg.featured ? 'bg-rosa-100' : 'bg-blanco',
+            ]}
+          >
+            <div class="flex flex-col gap-6">
+              <div class="flex flex-col gap-3">
+                <div
+                  class="flex min-h-[24px] items-center"
+                  aria-hidden={pkg.badge ? undefined : 'true'}
+                >
+                  {pkg.badge &&
+                    (pkg.badge.tone === 'eco' ? (
+                      <Chip tone="eco">{pkg.badge.label}</Chip>
+                    ) : (
+                      <span class="font-sans text-label-sm uppercase text-oro-700">
+                        {pkg.badge.label}
+                      </span>
+                    ))}
+                </div>
+                <h3 class="font-display text-headline-md text-ciruela-900">{pkg.name}</h3>
+                <p class="font-display text-headline-lg tabular-nums text-ciruela-900">
+                  {pkg.price}
+                </p>
+              </div>
+
+              <ul class="flex flex-col gap-3 border-t border-borde-suave pt-6 font-sans text-body-md text-tinta-700">
+                {pkg.features.map((feature) => (
+                  <li class="flex items-center gap-3">
+                    <Icon name="checkCircle" class="size-[18px] shrink-0 text-oro-700" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <footer>
+              <Button
+                href="#quote"
+                variant={pkg.featured ? 'primary' : 'outline'}
+                size="lg"
+                fullWidth
+                dataPackage={pkg.id}
+              >
+                {pkg.ctaLabel}
+              </Button>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

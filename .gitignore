@@ -4,6 +4,8 @@ dist/
 .astro/
 .agents/
 .DESING.md/
+# Stitch reference downloads
+screens/
 
 # dependencies
 node_modules/

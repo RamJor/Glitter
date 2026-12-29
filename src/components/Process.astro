@@ -1,0 +1,32 @@
+---
+import { processSection } from '../data/landing';
+import { containerClass, sectionPadding } from '../lib/styles';
+import SectionHeader from './ui/SectionHeader.astro';
+
+const { id, headingId, eyebrow, heading, steps } = processSection;
+---
+
+<section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-200">
+  <div class:list={[containerClass, sectionPadding]}>
+    <SectionHeader
+      eyebrow={eyebrow}
+      headingId={headingId}
+      heading={heading}
+      class="mb-10"
+    />
+
+    <div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-2 lg:grid-cols-4">
+      {
+        steps.map((step) => (
+          <article class="flex h-full flex-col gap-3 rounded-lg border border-borde-suave bg-blanco p-6">
+            <span class="font-sans text-label-sm uppercase tabular-nums text-oro-700">
+              {step.step}
+            </span>
+            <h3 class="font-display text-headline-sm text-ciruela-900">{step.title}</h3>
+            <p class="text-pretty font-sans text-body-md text-tinta-700">{step.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

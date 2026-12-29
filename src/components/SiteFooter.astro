@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { navLinks, primaryCta, siteConfig } from '../data/landing';
+import { containerClass } from '../lib/styles';
+import Icon from './ui/Icon.astro';
+
+const footerLinks = [...navLinks, primaryCta];
+const footerLinkClass =
+  'inline-flex min-h-[44px] items-center font-sans text-label-md text-blanco underline underline-offset-4 hover:text-rosa-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blanco focus-visible:ring-offset-2';
+const contactLinkClass =
+  'inline-flex min-h-[44px] items-center gap-2 font-sans text-body-md text-blanco underline underline-offset-4 hover:text-rosa-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blanco focus-visible:ring-offset-2';
+---
+
+<footer class="w-full bg-inverso-900 text-blanco">
+  <div class:list={[containerClass, 'py-12 lg:py-section']}>
+    <div class="grid grid-cols-1 gap-gutter-xl pb-10 md:grid-cols-3">
+      <div class="flex flex-col items-start gap-4">
+        <div
+          class="inline-flex h-[40px] w-[180px] items-center justify-center overflow-hidden rounded bg-rosa-50"
+        >
+          <Image
+            src={siteConfig.logo}
+            alt={siteConfig.brandName}
+            class="block h-full w-full origin-[50%_51%] -translate-x-[12.5%] scale-[1.64] object-cover object-center"
+            loading="lazy"
+          />
+        </div>
+        <p class="max-w-xs text-pretty font-sans text-body-md text-blanco">
+          {siteConfig.footerDescription}
+        </p>
+      </div>
+
+      <nav aria-label="Footer navigation" class="flex flex-col items-start gap-1">
+        {
+          footerLinks.map((link) => (
+            <a href={link.href} class={footerLinkClass}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex flex-col items-start gap-2 font-sans text-body-md text-blanco">
+        <p>{siteConfig.hours}</p>
+        <p>{siteConfig.serviceArea}</p>
+        <a href={`mailto:${siteConfig.email}`} class={contactLinkClass}>
+          {siteConfig.email}
+        </a>
+        <a href={siteConfig.whatsappUrl} class={contactLinkClass}>
+          <Icon name="chat" class="size-4 shrink-0" />
+          <span>WhatsApp booking desk</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-borde-fuerte pt-6">
+      <p class="font-sans text-label-md text-blanco">{siteConfig.copyright}</p>
+    </div>
+  </div>
+</footer>

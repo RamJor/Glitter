@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import { gallerySection } from '../data/landing';
+import { containerClass, sectionPadding } from '../lib/styles';
+import RealResults, { type GalleryCard } from './RealResults';
+import SectionHeader from './ui/SectionHeader.astro';
+
+const { id, headingId, eyebrow, heading, filterLabel, categories, items } = gallerySection;
+const categoryLabels = new Map(categories.map((category) => [category.id, category.label]));
+
+const cards: GalleryCard[] = await Promise.all(
+  items.map(async (item) => {
+    const optimized = await getImage({
+      src: item.image,
+      width: 720,
+      format: 'webp',
+      quality: 80,
+    });
+
+    return {
+      id: item.id,
+      category: item.category,
+      categoryLabel: categoryLabels.get(item.category) ?? item.category,
+      title: item.title,
+      alt: item.alt,
+      aspect: item.aspect,
+      imageSrc: optimized.src,
+    };
+  }),
+);
+---
+
+<section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-50">
+  <div class:list={[containerClass, sectionPadding]}>
+    <SectionHeader
+      eyebrow={eyebrow}
+      headingId={headingId}
+      heading={heading}
+      class="mb-8"
+    />
+
+    <RealResults
+      client:visible
+      filterLabel={filterLabel}
+      categories={categories}
+      items={cards}
+    />
+  </div>
+</section>

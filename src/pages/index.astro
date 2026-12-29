@@ -1,10 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Faqs from '../components/Faqs.astro';
+import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
+import Packages from '../components/Packages.astro';
+import Process from '../components/Process.astro';
+import Quote from '../components/Quote.astro';
+import Services from '../components/Services.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { siteConfig } from '../data/landing';
 ---
 
-<BaseLayout title="Glitter">
-  <main class="flex min-h-dvh flex-col items-center justify-center gap-2 px-6 text-center">
-    <h1 class="text-2xl font-semibold tracking-tight text-neutral-900">Glitter</h1>
-    <p class="text-sm text-neutral-500">Proyecto en construcción.</p>
+<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+  <SiteHeader />
+  <main id="main-content" class="min-h-screen">
+    <Hero />
+    <Services />
+    <Gallery />
+    <Process />
+    <Packages />
+    <Quote />
+    <Faqs />
   </main>
+  <SiteFooter />
 </BaseLayout>

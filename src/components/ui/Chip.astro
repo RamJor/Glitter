@@ -1,0 +1,19 @@
+---
+type ChipTone = 'info' | 'eco';
+
+interface Props {
+  tone?: ChipTone;
+  class?: string;
+}
+
+const { tone = 'info', class: className } = Astro.props;
+
+const toneClasses: Record<ChipTone, string> = {
+  info: 'border border-borde-suave bg-rosa-100 px-4 py-2 text-label-md text-tinta-900',
+  eco: 'bg-eco-100 px-3 py-1 text-label-sm uppercase text-eco-900',
+};
+---
+
+<span class:list={['inline-flex items-center rounded-full font-sans', toneClasses[tone], className]}>
+  <slot />
+</span>
