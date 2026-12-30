@@ -59,7 +59,7 @@ export default function RealResults({ filterLabel, categories, items }: RealResu
       </div>
 
       <p className="sr-only" role="status" aria-live="polite">
-        {visibleItems.length} {visibleItems.length === 1 ? 'look' : 'looks'} shown
+        {visibleItems.length} {visibleItems.length === 1 ? 'resultado visible' : 'resultados visibles'}
       </p>
 
       <div className="columns-1 gap-gutter-lg space-y-gutter-lg md:columns-2 lg:columns-3">

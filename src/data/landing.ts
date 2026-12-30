@@ -68,7 +68,7 @@ export interface ServicesSection extends SectionIntro {
   items: ServiceCard[];
 }
 
-export type GalleryCategory = 'all' | 'parties' | 'races' | 'graduations' | 'eco';
+export type GalleryCategory = 'all' | 'weddings' | 'social' | 'corporate' | 'themed';
 export type GalleryCategoryId = Exclude<GalleryCategory, 'all'>;
 export type GalleryAspect = 'portrait' | 'landscape' | 'square';
 
@@ -183,86 +183,88 @@ export interface FaqsSection extends SectionIntro {
 
 export const siteConfig: SiteConfig = {
   brandName: 'Cosmopolitan Experience',
-  title: 'Cosmopolitan Experience — Event Makeup & Glitter Stations',
+  title: 'Glitter, gemas y beauty touch-ups | Querétaro y San Miguel de Allende',
   description:
-    'Makeup and glitter stations for parties, themed races, graduations, and brand activations.',
+    'Servicio móvil de glitter, gemas y beauty touch-ups para bodas, eventos sociales, corporativos y fiestas temáticas en Querétaro y San Miguel de Allende.',
   email: 'hola@cosmopolitanexperience.com',
-  hours: 'Mon – Sun · 07:00 – 22:00',
-  serviceArea: 'Metro area & regional venues',
+  hours: 'Lun – Dom · 07:00 – 22:00',
+  serviceArea: 'Querétaro y San Miguel de Allende',
   whatsappUrl: 'https://wa.me/',
   footerDescription:
-    'Mobile makeup and biodegradable glitter stations for parties, races, graduations, and brand activations.',
-  copyright: '© 2026 Cosmopolitan Experience. All rights reserved.',
+    'Estación móvil de glitter biodegradable, gemas y beauty touch-ups para bodas, eventos sociales, corporativos y fiestas temáticas en Querétaro y San Miguel de Allende.',
+  copyright: '© 2026 Cosmopolitan Experience. Todos los derechos reservados.',
   logo: brandLogo,
 };
 
 export const navLinks: NavLink[] = [
-  { label: 'Start', href: '#start' },
-  { label: 'Services', href: '#services' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'Packages', href: '#packages' },
+  { label: 'Inicio', href: '#start' },
+  { label: 'Servicios', href: '#services' },
+  { label: 'Galería', href: '#gallery' },
+  { label: 'Cómo funciona', href: '#how-it-works' },
+  { label: 'Paquetes', href: '#packages' },
 ];
 
-export const primaryCta: NavLink = { label: 'Book my date', href: '#quote' };
+export const primaryCta: NavLink = { label: 'Reserva tu fecha', href: '#quote' };
 
 export const heroSection: HeroSection = {
   id: 'start',
   headingId: 'hero-heading',
-  eyebrow: 'Event makeup',
-  heading: 'Custom sparkle and makeup for every celebration',
+  eyebrow: 'Servicio móvil para bodas y eventos',
+  heading: 'Glitter, gemas y beauty touch-ups en Querétaro y San Miguel de Allende',
   description:
-    'Makeup and glitter stations for parties, themed races, graduations, and brand activations.',
-  chips: ['Social parties', 'Races & sports', 'Graduations'],
+    'Llevamos glitter biodegradable, gemas y retoques de belleza a bodas, eventos sociales, corporativos y fiestas temáticas en Querétaro y San Miguel de Allende.',
+  chips: ['Bodas', 'Eventos sociales', 'Corporativos', 'Fiestas temáticas'],
   primaryCta,
-  secondaryCta: { label: 'Message on WhatsApp', href: siteConfig.whatsappUrl },
+  secondaryCta: { label: 'Escríbenos por WhatsApp', href: siteConfig.whatsappUrl },
   image: {
     src: heroEditorialMakeup,
-    alt: 'Editorial portrait of festive makeup with luminous skin finish and subtle rose-gold cheek glitter',
+    alt: 'Retrato editorial con maquillaje festivo, acabado luminoso y glitter rosa dorado en las mejillas',
   },
 };
 
 export const servicesSection: ServicesSection = {
   id: 'services',
   headingId: 'services-heading',
-  eyebrow: 'Services by occasion',
-  heading: 'A look tailored to the pace of your event',
+  eyebrow: 'Servicios para eventos',
+  heading: 'Glitter, gemas y beauty touch-ups para cada celebración',
   items: [
     {
-      id: 'parties-social',
-      eyebrow: 'Most requested',
-      title: 'Parties and social events',
+      id: 'glitter-gems',
+      eyebrow: 'Más solicitado',
+      title: 'Glitter, gemas y beauty touch-ups',
       description:
-        'Mobile station with luminous looks, rhinestones, and long-wear glitter for weddings, birthdays, and seasonal gatherings.',
+        'Estación móvil con glitter biodegradable, gemas y retoques de belleza para bodas, eventos sociales, corporativos y fiestas temáticas.',
       href: '#packages',
       variant: 'featured',
       image: {
         src: partiesGlitterStation,
-        alt: 'Mobile event makeup and glitter station with glass jars of shimmer and brushes',
+        alt: 'Estación móvil de maquillaje y glitter para eventos con frascos de brillo y brochas',
       },
     },
     {
-      id: 'races-sporting',
-      eyebrow: 'High hold',
-      title: 'Races and sporting events',
+      id: 'weddings-social',
+      eyebrow: 'Bodas y sociales',
+      title: 'Bodas y eventos sociales',
       description:
-        'Neon accents and sweat-resistant formulas with quick application before the start line.',
+        'Looks luminosos con gemas, glitter y beauty touch-ups de larga duración para novias, invitados y celebraciones especiales.',
       href: '#packages',
       variant: 'wide',
     },
     {
-      id: 'graduations',
-      eyebrow: 'Commencements',
-      title: 'Graduations',
-      description: 'Polished, camera-ready finishes built to last all night.',
+      id: 'corporate-themed',
+      eyebrow: 'Corporativos y temáticas',
+      title: 'Corporativos y fiestas temáticas',
+      description:
+        'Estaciones de glitter y gemas para activaciones de marca, fiestas temáticas y celebraciones privadas.',
       href: '#packages',
       variant: 'compact',
     },
     {
       id: 'eco-line',
-      eyebrow: 'Eco line',
-      title: 'Biodegradable glitter',
-      description: 'Microplastic-free sparkle for outdoor events.',
+      eyebrow: 'Línea eco',
+      title: 'Glitter biodegradable',
+      description:
+        'Brillo libre de microplásticos para fiestas temáticas y eventos al aire libre en Querétaro y San Miguel de Allende.',
       href: '#packages',
       variant: 'eco',
     },
@@ -272,62 +274,62 @@ export const servicesSection: ServicesSection = {
 export const gallerySection: GallerySection = {
   id: 'gallery',
   headingId: 'gallery-heading',
-  eyebrow: 'Real results',
-  heading: 'Looks created at real events',
-  filterLabel: 'Filter gallery by occasion',
+  eyebrow: 'Resultados reales',
+  heading: 'Galería de glitter y gemas en eventos',
+  filterLabel: 'Filtrar galería por tipo de evento',
   categories: [
-    { id: 'all', label: 'All' },
-    { id: 'parties', label: 'Parties' },
-    { id: 'races', label: 'Races' },
-    { id: 'graduations', label: 'Graduations' },
-    { id: 'eco', label: 'Eco line' },
+    { id: 'all', label: 'Todo' },
+    { id: 'weddings', label: 'Bodas' },
+    { id: 'social', label: 'Sociales' },
+    { id: 'corporate', label: 'Corporativos' },
+    { id: 'themed', label: 'Fiestas temáticas' },
   ],
   items: [
     {
       id: 'party-rhinestones',
-      category: 'parties',
-      title: 'Pearl & rose-gold eye gems',
-      alt: 'Portrait of a birthday guest wearing rose-gold shimmer and pearl eye rhinestones',
+      category: 'weddings',
+      title: 'Gemas y glitter para invitadas de boda',
+      alt: 'Retrato de invitada con glitter rosa dorado y gemas de perla alrededor de los ojos',
       aspect: 'portrait',
       image: galleryPartyRhinestones,
     },
     {
       id: 'race-neon',
-      category: 'races',
-      title: 'Start-line neon accents',
-      alt: 'Close-up of a runner wearing sweat-resistant pink and gold neon accents before a race',
+      category: 'themed',
+      title: 'Brillo neón para fiesta temática',
+      alt: 'Detalle de maquillaje con acentos neón rosa y dorado para fiesta temática',
       aspect: 'landscape',
       image: galleryRaceNeon,
     },
     {
       id: 'eco-biodegradable',
-      category: 'eco',
-      title: 'Plant-based botanical shimmer',
-      alt: 'Macro close-up of plant-based biodegradable glitter on sunlit skin',
+      category: 'weddings',
+      title: 'Glitter biodegradable para bodas al aire libre',
+      alt: 'Primer plano de glitter biodegradable de origen vegetal sobre piel iluminada por el sol',
       aspect: 'square',
       image: galleryEcoBiodegradable,
     },
     {
       id: 'graduation-glow',
-      category: 'graduations',
-      title: 'Commencement luminous finish',
-      alt: 'Portrait of a graduate with luminous skin finish and champagne highlight',
+      category: 'social',
+      title: 'Beauty touch-up para evento social',
+      alt: 'Retrato de invitada con acabado luminoso y toque de luz champagne',
       aspect: 'portrait',
       image: galleryGraduationGlow,
     },
     {
       id: 'group-friends',
-      category: 'parties',
-      title: 'Garden party group sparkle',
-      alt: 'Three friends laughing outdoors wearing matching festive cheek glitter',
+      category: 'social',
+      title: 'Glitter para celebraciones con amigas',
+      alt: 'Tres amigas sonriendo al aire libre con glitter festivo en las mejillas',
       aspect: 'landscape',
       image: galleryGroupFriends,
     },
     {
       id: 'glitter-detail',
-      category: 'parties',
-      title: 'On-site gold leaf detail',
-      alt: 'Makeup artist applying fine gold shimmer and rhinestones with a brush',
+      category: 'corporate',
+      title: 'Estación de gemas para activación de marca',
+      alt: 'Artista de belleza aplicando brillo dorado y gemas con brocha',
       aspect: 'square',
       image: galleryGlitterDetail,
     },
@@ -337,32 +339,35 @@ export const gallerySection: GallerySection = {
 export const processSection: ProcessSection = {
   id: 'how-it-works',
   headingId: 'process-heading',
-  eyebrow: 'Simple process',
-  heading: 'From booking to the last touch-up',
+  eyebrow: 'Proceso simple',
+  heading: 'De la reserva al último beauty touch-up',
   steps: [
     {
       id: 'choose-package',
       step: '01',
-      title: 'Pick your package',
-      description: 'Choose the station hours and artist count that fit your guest list.',
+      title: 'Elige tu paquete',
+      description:
+        'Selecciona horas de servicio y tamaño del equipo según tu evento y número de invitados.',
     },
     {
       id: 'hold-date',
       step: '02',
-      title: 'Hold your date',
-      description: 'Confirm venue timing and reserve your crew with a simple deposit.',
+      title: 'Aparta tu fecha',
+      description: 'Confirma sede, horario y reserva tu fecha con un anticipo sencillo.',
     },
     {
       id: 'setup',
       step: '03',
-      title: 'On-site setup',
-      description: 'We arrive early with lighting mirrors, chairs, and sanitized kits.',
+      title: 'Montaje en tu sede',
+      description:
+        'Llegamos temprano a Querétaro o San Miguel de Allende con espejos iluminados, sillas y kits sanitizados.',
     },
     {
       id: 'touch-ups',
       step: '04',
-      title: 'Express touch-ups',
-      description: 'Fast, camera-ready application keeps the line moving all event long.',
+      title: 'Beauty touch-ups',
+      description:
+        'Aplicamos glitter, gemas y retoques rápidos para que todos luzcan listos para las fotos.',
     },
   ],
 };
@@ -370,51 +375,51 @@ export const processSection: ProcessSection = {
 export const packagesSection: PackagesSection = {
   id: 'packages',
   headingId: 'packages-heading',
-  eyebrow: 'Transparent packages',
-  heading: 'Choose the station size for your crowd',
+  eyebrow: 'Paquetes transparentes',
+  heading: 'Elige el tamaño de estación para tu evento',
   items: [
     {
       id: 'express',
-      name: 'Express Station',
+      name: 'Estación Express',
       price: '$340',
       featured: false,
       features: [
-        '2 hours of service',
-        '1 makeup artist',
-        'Up to 25 guests',
-        'Sweat-resistant option',
+        '2 horas de servicio',
+        '1 artista de belleza',
+        'Hasta 25 invitados',
+        'Opción resistente al sudor',
       ],
-      ctaLabel: 'Select Express',
+      ctaLabel: 'Elegir Express',
       quotePreset: { hours: '2', guests: 25 },
     },
     {
       id: 'social',
-      name: 'Social Glitter Bar',
+      name: 'Glitter Bar Social',
       price: '$580',
-      badge: { label: 'Most booked', tone: 'oro' },
+      badge: { label: 'Más reservado', tone: 'oro' },
       featured: true,
       features: [
-        '3 hours of service',
-        '2 makeup artists',
-        'Up to 55 guests',
-        'Rhinestones and lighting mirror',
+        '3 horas de servicio',
+        '2 artistas de belleza',
+        'Hasta 55 invitados',
+        'Gemas, espejo iluminado y glitter',
       ],
-      ctaLabel: 'Select Social',
+      ctaLabel: 'Elegir Social',
       quotePreset: { hours: '3', guests: 55 },
     },
     {
       id: 'crew',
-      name: 'Festival & Race Crew',
+      name: 'Equipo Festival y Eventos',
       price: '$890',
-      badge: { label: 'Eco option', tone: 'eco' },
+      badge: { label: 'Opción eco', tone: 'eco' },
       featured: false,
       features: [
-        '4 hours of service',
-        '3 makeup artists',
-        'Up to 100 guests',
-        'Biodegradable glitter included',
+        '4 horas de servicio',
+        '3 artistas de belleza',
+        'Hasta 100 invitados',
+        'Glitter biodegradable incluido',
       ],
-      ctaLabel: 'Select Crew',
+      ctaLabel: 'Elegir Equipo',
       quotePreset: { hours: '4', guests: 100 },
     },
   ],
@@ -423,48 +428,48 @@ export const packagesSection: PackagesSection = {
 export const quoteSection: QuoteSection = {
   id: 'quote',
   headingId: 'quote-heading',
-  eyebrow: 'Quick quote',
-  heading: 'Calculate your station estimate',
+  eyebrow: 'Cotización rápida',
+  heading: 'Calcula tu estación de glitter y beauty',
   form: {
     eventType: {
-      label: 'Event type',
-      defaultValue: 'parties',
+      label: 'Tipo de evento',
+      defaultValue: 'weddings',
       options: [
-        { value: 'parties', label: 'Parties & social' },
-        { value: 'races', label: 'Races & sports' },
-        { value: 'graduations', label: 'Graduations' },
-        { value: 'eco', label: 'Eco outdoor event' },
+        { value: 'weddings', label: 'Boda' },
+        { value: 'social', label: 'Evento social' },
+        { value: 'corporate', label: 'Evento corporativo' },
+        { value: 'themed', label: 'Fiesta temática' },
       ],
     },
     hours: {
-      label: 'Service hours',
+      label: 'Horas de servicio',
       defaultValue: '3',
       options: [
-        { value: '2', label: '2 hours' },
-        { value: '3', label: '3 hours' },
-        { value: '4', label: '4 hours' },
-        { value: '5', label: '5+ hours' },
+        { value: '2', label: '2 horas' },
+        { value: '3', label: '3 horas' },
+        { value: '4', label: '4 horas' },
+        { value: '5', label: '5+ horas' },
       ],
     },
     guests: {
-      label: 'Estimated guests',
-      help: 'Helps size the artist team for smooth flow.',
+      label: 'Invitados estimados',
+      help: 'Nos ayuda a dimensionar el equipo para que todos fluyan sin esperas.',
       min: 10,
       max: 500,
       defaultValue: 50,
     },
     date: {
-      label: 'Event date',
-      error: 'Choose a future date to check availability.',
+      label: 'Fecha del evento',
+      error: 'Elige una fecha futura para revisar disponibilidad.',
     },
-    submitLabel: 'Calculate estimate',
+    submitLabel: 'Calcular estimación',
   },
   estimate: {
-    eyebrow: 'Estimated range',
+    eyebrow: 'Rango estimado',
     initialRange: '$540 – $620',
     initialBreakdown:
-      'Based on 3 hours for ~50 guests with 2 makeup artists, lighting mirror setup, and biodegradable glitter upgrade.',
-    whatsappLabel: 'Send quote via WhatsApp',
+      'Basado en 3 horas para ~50 invitados con 2 artistas, espejo de iluminación y glitter biodegradable incluido.',
+    whatsappLabel: 'Enviar cotización por WhatsApp',
   },
   packagePresets: Object.fromEntries(
     packagesSection.items.map((item) => [item.id, item.quotePreset]),
@@ -474,42 +479,54 @@ export const quoteSection: QuoteSection = {
 export const faqsSection: FaqsSection = {
   id: 'faqs',
   headingId: 'faqs-heading',
-  eyebrow: 'Frequent questions',
-  heading: 'Everything to know before booking',
+  eyebrow: 'Preguntas frecuentes',
+  heading: 'Todo lo que necesitas saber antes de reservar',
   items: [
     {
       id: 'booking-time',
-      question: 'How far in advance should I reserve my event date?',
+      question: '¿Con cuánta anticipación debo reservar mi fecha?',
       answer:
-        'We recommend booking 3 to 4 weeks ahead for parties and graduations, and at least 6 weeks ahead for themed races or large group activations.',
+        'Recomendamos reservar de 3 a 4 semanas antes para bodas, eventos sociales y corporativos, y al menos 6 semanas antes para fiestas temáticas o eventos con muchos invitados en Querétaro y San Miguel de Allende.',
       defaultOpen: true,
     },
     {
-      id: 'outdoor-wear',
-      question: 'Do the race and outdoor formulas hold up against sweat and heat?',
+      id: 'coverage',
+      question: '¿Dónde prestan el servicio de glitter y beauty touch-ups?',
       answer:
-        'Yes. We pair sweat-resistant primers, waterproof neon pigments, and long-wear setting mists built to stay crisp from the start line through the finish.',
+        'Atendemos Querétaro, San Miguel de Allende y zonas cercanas con servicio móvil. Compártenos la sede, fecha y horario de tu evento para confirmar disponibilidad y cobertura.',
+    },
+    {
+      id: 'services',
+      question: '¿Qué incluye el servicio de glitter, gemas (gems) y beauty touch-ups?',
+      answer:
+        'Instalamos una estación móvil con glitter biodegradable, gemas, espejos iluminados y artistas de belleza para retoques de maquillaje, brillo y detalles listos para fotos.',
+    },
+    {
+      id: 'wear',
+      question: '¿El glitter y las gemas duran todo el evento?',
+      answer:
+        'Sí. Usamos fórmulas de larga duración y técnicas de fijación para bodas, eventos sociales, corporativos y fiestas temáticas, con opciones resistentes al sudor y al calor.',
     },
     {
       id: 'eco-line',
-      question: 'What is included in the biodegradable glitter Eco Line?',
+      question: '¿Qué es la línea de glitter biodegradable?',
       answer:
-        'Plant-cellulose cosmetic glitter applied with aloe-based gel primers, safe for sensitive skin and approved for outdoor parks, beaches, and sporting venues.',
-      badge: 'Microplastic-free',
+        'Es glitter de celulosa vegetal aplicado con geles de aloe, seguro para pieles sensibles y adecuado para eventos al aire libre, parques, playas y sedes en Querétaro y San Miguel de Allende.',
+      badge: 'Libre de microplásticos',
     },
     {
       id: 'space-lighting',
-      question: 'How much space and lighting does the mobile station need on site?',
+      question: '¿Cuánto espacio e iluminación necesita la estación móvil?',
       answer:
-        'A covered 2m × 2m floor area and one standard power outlet are plenty. We bring high-bar chairs, portable lighting mirrors, and sanitized kits, with battery-powered lighting for outdoor venues.',
+        'Bastan 2 m × 2 m de superficie cubierta y un contacto eléctrico estándar. Llevamos sillas altas, espejos de iluminación portátiles y kits sanitizados, con opción de iluminación a batería para sedes al aire libre.',
     },
     {
       id: 'extra-hours',
-      question: 'Can we add extra service hours or another makeup artist on the event day?',
+      question: '¿Puedo agregar horas extra o más artistas el día del evento?',
       answer:
-        'Extra hours can be added on site whenever the crew schedule allows, and additional makeup artists can be confirmed up to 72 hours before your event.',
+        'Sí, las horas extra se pueden añadir en sitio según la agenda del equipo y artistas adicionales se confirman hasta 72 horas antes del evento.',
     },
   ],
-  helperText: 'Still have a question about your venue or schedule?',
-  helperCta: { label: 'Ask on WhatsApp', href: siteConfig.whatsappUrl },
+  helperText: '¿Tienes dudas sobre tu sede o tipo de evento?',
+  helperCta: { label: 'Pregunta por WhatsApp', href: siteConfig.whatsappUrl },
 };

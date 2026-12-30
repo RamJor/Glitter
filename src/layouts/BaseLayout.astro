@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { faqsSection, siteConfig } from '../data/landing';
 
 interface Props {
   title: string;
@@ -7,29 +8,154 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+
+if (!Astro.site) {
+  throw new Error('Astro.site is required to build canonical and structured data URLs.');
+}
+
+const basePath = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const baseUrl = new URL(basePath, Astro.site);
+const canonicalUrl = baseUrl.toString();
+const ogImageUrl = new URL('og-image.jpg', baseUrl).toString();
+const sitemapUrl = new URL('sitemap.xml', baseUrl).toString();
+
+const areaServed = [
+  { '@type': 'City', name: 'Querétaro' },
+  { '@type': 'City', name: 'San Miguel de Allende' },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${canonicalUrl}#website`,
+      url: canonicalUrl,
+      name: siteConfig.brandName,
+      description: siteConfig.description,
+      inLanguage: 'es-MX',
+      publisher: { '@id': `${canonicalUrl}#business` },
+    },
+    {
+      '@type': 'HealthAndBeautyBusiness',
+      '@id': `${canonicalUrl}#business`,
+      name: siteConfig.brandName,
+      url: canonicalUrl,
+      image: ogImageUrl,
+      description: siteConfig.description,
+      email: siteConfig.email,
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'Querétaro',
+        addressCountry: 'MX',
+      },
+      areaServed,
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '07:00',
+          closes: '22:00',
+        },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Servicios de glitter y belleza para eventos',
+        itemListElement: [
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Glitter biodegradable para eventos',
+              areaServed,
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Gemas y pedrería para eventos',
+              areaServed,
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Beauty touch-ups para eventos',
+              areaServed,
+            },
+          },
+        ],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: faqsSection.items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" type="application/xml" href={sitemapUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={siteConfig.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Estación móvil de glitter, gemas y beauty touch-ups para eventos"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Gelasio:wght@700&family=Lato:wght@400;600;700&family=Source+Code+Pro:wght@400&display=swap"
     />
-    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="min-h-dvh bg-rosa-50 font-sans text-tinta-900 antialiased">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ciruela-900 focus:px-4 focus:py-2 focus:font-sans focus:text-label-md focus:text-blanco focus:outline-none focus:ring-2 focus:ring-ciruela-900 focus:ring-offset-2"
     >
-      Skip to content
+      Saltar al contenido
     </a>
     <slot />
   </body>

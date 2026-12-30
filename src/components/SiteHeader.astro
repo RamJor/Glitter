@@ -13,7 +13,7 @@ const navLinkClass =
   >
     <a
       href="#start"
-      aria-label={`${siteConfig.brandName} — Go to start`}
+      aria-label={`${siteConfig.brandName} — Ir al inicio`}
       class="inline-flex h-[48px] w-[220px] items-center justify-center overflow-hidden rounded-md bg-rosa-50 focus-ring transition-state"
     >
       <Image
@@ -24,7 +24,7 @@ const navLinkClass =
       />
     </a>
 
-    <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-4 lg:gap-6">
+    <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-4 lg:gap-6">
       {navLinks.map((link) => <a href={link.href} class={navLinkClass}>{link.label}</a>)}
       <Button href={primaryCta.href} variant="primary" size="sm">{primaryCta.label}</Button>
     </nav>

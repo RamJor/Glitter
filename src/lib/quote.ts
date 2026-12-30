@@ -52,8 +52,8 @@ export function formatEstimateBreakdown({
   guests,
   artists,
 }: Pick<EstimateResult, 'hours' | 'guests' | 'artists'>): string {
-  const artistLabel = artists === 1 ? 'makeup artist' : 'makeup artists';
-  return `Based on ${hours} hours for ~${guests} guests with ${artists} ${artistLabel}, lighting mirror setup, and biodegradable glitter upgrade.`;
+  const artistLabel = artists === 1 ? 'artista' : 'artistas';
+  return `Basado en ${hours} horas para ~${guests} invitados con ${artists} ${artistLabel}, espejo de iluminación y glitter biodegradable incluido.`;
 }
 
 export function isFutureDate(dateValue: string, today: Date = new Date()): boolean {
