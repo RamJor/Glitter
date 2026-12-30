@@ -5,11 +5,7 @@ import type {
   GalleryCategoryId,
   GalleryCategoryOption,
 } from '../data/landing';
-import {
-  filterButtonActive,
-  filterButtonBase,
-  filterButtonInactive,
-} from '../lib/styles';
+import Button from './ui/Button';
 
 export interface GalleryCard {
   id: string;
@@ -48,15 +44,16 @@ export default function RealResults({ filterLabel, categories, items }: RealResu
           const isActive = category.id === activeCategory;
 
           return (
-            <button
+            <Button
               key={category.id}
-              type="button"
-              aria-pressed={isActive}
+              variant={isActive ? 'primary' : 'outline'}
+              size="sm"
+              ariaPressed={isActive}
               onClick={() => setActiveCategory(category.id)}
-              className={`${filterButtonBase} ${isActive ? filterButtonActive : filterButtonInactive}`}
+              className="rounded-full"
             >
               {category.label}
-            </button>
+            </Button>
           );
         })}
       </div>

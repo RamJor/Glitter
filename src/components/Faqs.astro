@@ -1,6 +1,5 @@
 ---
 import { faqsSection } from '../data/landing';
-import { containerClass, sectionPadding } from '../lib/styles';
 import Button from './ui/Button.astro';
 import Chip from './ui/Chip.astro';
 import Icon from './ui/Icon.astro';
@@ -10,7 +9,7 @@ const { id, headingId, eyebrow, heading, items, helperText, helperCta } = faqsSe
 ---
 
 <section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-50">
-  <div class:list={[containerClass, sectionPadding]}>
+  <div class="container-page section-padding">
     <div class="grid grid-cols-1 gap-gutter-lg lg:grid-cols-12">
       <div class="flex flex-col gap-8 lg:col-span-8 lg:col-start-3">
         <SectionHeader eyebrow={eyebrow} headingId={headingId} heading={heading} />

@@ -1,7 +1,9 @@
 ---
 import type { IconName } from '../../lib/icons';
-import { buttonClasses, type ButtonSize, type ButtonVariant } from '../../lib/styles';
 import Icon from './Icon.astro';
+
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'link' | 'linkEco';
+type ButtonSize = 'sm' | 'lg';
 
 interface Props {
   variant?: ButtonVariant;
@@ -25,7 +27,28 @@ const {
   dataPackage,
 } = Astro.props;
 
-const classes = [buttonClasses({ variant, size, fullWidth }), className]
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  outline: 'btn-outline',
+  link: 'btn-link',
+  linkEco: 'btn-link-eco',
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: 'btn-sm',
+  lg: 'btn-lg',
+};
+
+const isLink = variant === 'link' || variant === 'linkEco';
+
+const classes = [
+  'btn',
+  variantClasses[variant],
+  !isLink && sizeClasses[size],
+  fullWidth && !isLink && 'btn-full',
+  className,
+]
   .filter(Boolean)
   .join(' ');
 ---

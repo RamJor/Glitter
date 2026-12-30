@@ -1,4 +1,4 @@
-import { useEffect, useState, type SubmitEvent } from 'react';
+import { useEffect, useState, type ReactNode, type SubmitEvent } from 'react';
 import type { QuoteSection } from '../data/landing';
 import {
   calculateEstimate,
@@ -6,7 +6,7 @@ import {
   formatEstimateRange,
   isFutureDate,
 } from '../lib/quote';
-import { buttonClasses, fieldClass } from '../lib/styles';
+import Button from './ui/Button';
 import Icon from './ui/Icon';
 
 interface QuickQuoteProps {
@@ -17,6 +17,26 @@ interface QuickQuoteProps {
 interface EstimateSummary {
   range: string;
   breakdown: string;
+}
+
+interface FieldProps {
+  id: string;
+  label: string;
+  children: ReactNode;
+}
+
+const controlClass =
+  'min-h-[48px] rounded-md border border-borde-fuerte bg-blanco px-4 py-2 font-sans text-body-md text-tinta-900 focus:border-ciruela-900 focus:outline-none focus:ring-2 focus:ring-ciruela-900';
+
+function Field({ id, label, children }: FieldProps) {
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor={id} className="font-sans text-label-md text-tinta-900">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
 }
 
 export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
@@ -73,18 +93,12 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
         className="flex flex-col gap-6 rounded-lg border border-borde-suave bg-blanco p-6 lg:col-span-7"
       >
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor="event-type"
-              className="font-sans text-label-md text-tinta-900"
-            >
-              {quote.form.eventType.label}
-            </label>
+          <Field id="event-type" label={quote.form.eventType.label}>
             <select
               id="event-type"
               name="event-type"
               defaultValue={quote.form.eventType.defaultValue}
-              className={fieldClass}
+              className={controlClass}
             >
               {quote.form.eventType.options.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -92,21 +106,15 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
                 </option>
               ))}
             </select>
-          </div>
+          </Field>
 
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor="service-hours"
-              className="font-sans text-label-md text-tinta-900"
-            >
-              {quote.form.hours.label}
-            </label>
+          <Field id="service-hours" label={quote.form.hours.label}>
             <select
               id="service-hours"
               name="service-hours"
               value={hours}
               onChange={(event) => setHours(event.target.value)}
-              className={fieldClass}
+              className={controlClass}
             >
               {quote.form.hours.options.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -114,15 +122,9 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
                 </option>
               ))}
             </select>
-          </div>
+          </Field>
 
-          <div className="flex flex-col gap-2">
-            <label
-              htmlFor="estimated-guests"
-              className="font-sans text-label-md text-tinta-900"
-            >
-              {quote.form.guests.label}
-            </label>
+          <Field id="estimated-guests" label={quote.form.guests.label}>
             <input
               id="estimated-guests"
               name="estimated-guests"
@@ -132,7 +134,7 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
               value={guests}
               onChange={(event) => setGuests(event.target.value)}
               aria-describedby="estimated-guests-help"
-              className={`${fieldClass} tabular-nums`}
+              className={`${controlClass} tabular-nums`}
             />
             <span
               id="estimated-guests-help"
@@ -140,12 +142,9 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
             >
               {quote.form.guests.help}
             </span>
-          </div>
+          </Field>
 
-          <div className="flex flex-col gap-2">
-            <label htmlFor="event-date" className="font-sans text-label-md text-tinta-900">
-              {quote.form.date.label}
-            </label>
+          <Field id="event-date" label={quote.form.date.label}>
             <input
               id="event-date"
               name="event-date"
@@ -154,7 +153,7 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
               onChange={(event) => setDateValue(event.target.value)}
               aria-invalid={dateError}
               aria-describedby={dateError ? 'date-validation-hint' : undefined}
-              className={fieldClass}
+              className={controlClass}
             />
             {dateError && (
               <div
@@ -166,16 +165,13 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
                 <span>{quote.form.date.error}</span>
               </div>
             )}
-          </div>
+          </Field>
         </div>
 
         <div className="pt-2">
-          <button
-            type="submit"
-            className={`${buttonClasses({ variant: 'primary', size: 'lg' })} cursor-pointer`}
-          >
+          <Button type="submit" variant="primary" size="lg">
             {quote.form.submitLabel}
-          </button>
+          </Button>
         </div>
       </form>
 
@@ -202,13 +198,15 @@ export default function QuickQuote({ quote, whatsappUrl }: QuickQuoteProps) {
         </div>
 
         <div className="pt-2">
-          <a
+          <Button
             href={whatsappUrl}
-            className={buttonClasses({ variant: 'secondary', size: 'lg', fullWidth: true })}
+            variant="secondary"
+            size="lg"
+            fullWidth
+            icon="chat"
           >
-            <Icon name="chat" className="size-[1em] shrink-0" />
             <span>{quote.estimate.whatsappLabel}</span>
-          </a>
+          </Button>
         </div>
       </aside>
     </div>

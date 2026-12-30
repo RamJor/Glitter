@@ -1,27 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import { navLinks, primaryCta, siteConfig } from '../data/landing';
-import { containerClass, focusRing, transitionState } from '../lib/styles';
 import Button from './ui/Button.astro';
 
-const navLinkClass = `inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-sans text-label-md text-ciruela-900 underline-offset-4 hover:text-ciruela-700 hover:underline ${focusRing} ${transitionState}`;
+const navLinkClass =
+  'inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-sans text-label-md text-ciruela-900 underline-offset-4 hover:text-ciruela-700 hover:underline focus-ring transition-state';
 ---
 
 <header class="w-full border-b border-borde-suave bg-rosa-50">
   <div
-    class:list={[
-      containerClass,
-      'flex min-h-[80px] flex-wrap items-center justify-between gap-gutter-lg py-3',
-    ]}
+    class="container-page flex min-h-[80px] flex-wrap items-center justify-between gap-gutter-lg py-3"
   >
     <a
       href="#start"
       aria-label={`${siteConfig.brandName} — Go to start`}
-      class:list={[
-        'inline-flex h-[48px] w-[220px] items-center justify-center overflow-hidden rounded-md bg-rosa-50',
-        focusRing,
-        transitionState,
-      ]}
+      class="inline-flex h-[48px] w-[220px] items-center justify-center overflow-hidden rounded-md bg-rosa-50 focus-ring transition-state"
     >
       <Image
         src={siteConfig.logo}

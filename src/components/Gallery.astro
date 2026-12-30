@@ -1,7 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
 import { gallerySection } from '../data/landing';
-import { containerClass, sectionPadding } from '../lib/styles';
 import RealResults, { type GalleryCard } from './RealResults';
 import SectionHeader from './ui/SectionHeader.astro';
 
@@ -31,7 +30,7 @@ const cards: GalleryCard[] = await Promise.all(
 ---
 
 <section id={id} aria-labelledby={headingId} class="border-t border-borde-suave bg-rosa-50">
-  <div class:list={[containerClass, sectionPadding]}>
+  <div class="container-page section-padding">
     <SectionHeader
       eyebrow={eyebrow}
       headingId={headingId}
